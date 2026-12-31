@@ -58,8 +58,8 @@ runs:
       id: chart
       run: |
         echo "name=$(helm show chart "${{ inputs.directory }}" | sed -n 's/^name:[[:space:]]*//p')" >> "$GITHUB_OUTPUT"
-        echo "chart_version=$(helm show chart "${{ inputs.directory }}" | sed -n 's/^appVersion:[[:space:]]*//p')" >> "$GITHUB_OUTPUT"
-        echo "app_version=$(helm show chart "${{ inputs.directory }}" | sed -n 's/^version:[[:space:]]*//p')" >> "$GITHUB_OUTPUT"
+        echo "chart_version=$(helm show chart "${{ inputs.directory }}" | sed -n 's/^version:[[:space:]]*//p')" >> "$GITHUB_OUTPUT"
+        echo "app_version=$(helm show chart "${{ inputs.directory }}" | sed -n 's/^appVersion:[[:space:]]*//p')" >> "$GITHUB_OUTPUT"
 
     - name: Package Helm chart
       shell: bash
